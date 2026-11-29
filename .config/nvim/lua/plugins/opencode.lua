@@ -1,6 +1,6 @@
 return {
     "nickjvandyke/opencode.nvim",
-    version = "*", -- Latest stable release
+    branch = "main", -- Required for OpenCode v2 (version = "*" only supports OpenCode v1)
     event = "VeryLazy",
 
     config = function()

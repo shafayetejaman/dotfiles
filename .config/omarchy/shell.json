@@ -100,7 +100,8 @@
     "omarchy.wifiqr",
     "omarchy.lock",
     "omarchy.notifications",
-    "omarchy.menu"
+    "omarchy.menu",
+    "omarchy.dock"
   ],
   "idle": {
     "lock": 300,

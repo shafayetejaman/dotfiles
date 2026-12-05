@@ -1,2 +1,25 @@
 [font]
 base-size = 14
+
+# Fully opaque shell surfaces. The theme ships 0.92-0.95 alpha for these,
+# which let the wallpaper show through.
+[bar]
+background-alpha = 1.0
+
+[menu]
+background-alpha = 1.0
+
+[popups]
+background-alpha = 1.0
+
+[notifications]
+background-alpha = 1.0
+
+[tooltip]
+background-alpha = 1.0
+
+[launcher]
+background-alpha = 1.0
+
+[polkit]
+background-alpha = 1.0

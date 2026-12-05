@@ -1,0 +1,14 @@
+#!/bin/bash
+
+# omarchy:summary=Launch a URL as a web app in Zen Browser (webapp profile)
+# omarchy:args=<url>
+
+url="$1"
+shift || true
+
+if [[ -z "$url" ]]; then
+  echo "omarchy-launch-webapp: missing URL" >&2
+  exit 1
+fi
+
+exec setsid uwsm-app -- /usr/bin/zen-browser -P webapp --new-window "$url" "$@"

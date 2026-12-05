@@ -33,6 +33,7 @@ hl.window_rule({
 
 -- Opacity override (must use "override" keyword to bypass theme's decoration.active_opacity multiplier)
 o.window("zen", { opacity = "1.0 override 1.0 override" })
+o.window("com\\.mitchellh\\.ghostty", { opacity = "1.0 override 1.0 override" })
 
 -- File finder overlay pops instantly: no compositor layer fade/slide.
 hl.layer_rule({ match = { namespace = "shafayet-finder" }, no_anim = true, animation = "none" })

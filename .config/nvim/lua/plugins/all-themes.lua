@@ -7,7 +7,9 @@ return {
 		priority = 1000,
 	},
 	{
-		"bjarneo/aether.nvim",
+		"omacom/aether.nvim",
+		branch = "v3",
+		name = "aether",
 		lazy = true,
 		priority = 1000,
 	},

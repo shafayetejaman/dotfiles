@@ -24,7 +24,9 @@ return {
     event = { "InsertEnter", "CmdlineEnter" },
     opts = {
       enabled = function()
-        return not vim.tbl_contains({ "lua", "markdown" }, vim.bo.filetype)
+        -- Let opencode.nvim's snacks.input own <CR> in its ask prompt; otherwise
+        -- blink.cmp maps <CR> to "accept completion" and the first Enter never submits.
+        return not vim.tbl_contains({ "lua", "markdown", "opencode_ask" }, vim.bo.filetype)
       end,
 
       completion = {

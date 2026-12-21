@@ -356,7 +356,16 @@ bind_custom_key() {
   bindkey -M vicmd '^R' atuin-search
   bindkey -M viins '^R' atuin-search
 
+  # Open opencode mini with Shift+/ in Vim command mode
+  run_opencode_mini() {
+    zle push-line
+    BUFFER="opencode mini --session mini"
+    zle accept-line
+  }
+  zle -N run_opencode_mini
+  bindkey -M vicmd '?' run_opencode_mini
 }
+
 
 
 # ----------------------- End ----------------------- 

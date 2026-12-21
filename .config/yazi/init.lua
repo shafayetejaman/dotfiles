@@ -18,8 +18,12 @@ function Status:length()
 			while files[l + 1]:is_marked() == 1 do
 				left = left + 1
 				l = l - 1
-				if l < 0 then l = n - 1 end
-				if l == cursor then break end
+				if l < 0 then
+					l = n - 1
+				end
+				if l == cursor then
+					break
+				end
 			end
 
 			local right = 0
@@ -27,8 +31,12 @@ function Status:length()
 				local r = cursor
 				while true do
 					r = r + 1
-					if r >= n then r = 0 end
-					if r == cursor or files[r + 1]:is_marked() ~= 1 then break end
+					if r >= n then
+						r = 0
+					end
+					if r == cursor or files[r + 1]:is_marked() ~= 1 then
+						break
+					end
 					right = right + 1
 				end
 			end
@@ -40,10 +48,10 @@ function Status:length()
 		text = ya.readable_size(h and h.cha.len or 0)
 	end
 
-	return ui.Line {
+	return ui.Line({
 		ui.Span(" " .. text .. " "):style(style.alt),
 		ui.Span(th.status.sep_left.close):fg(style.alt:bg()),
-	}
+	})
 end
 
 -- Task progress bar, styled the same as the sduf disk indicator:
@@ -85,31 +93,35 @@ function Progress:redraw()
 	local len = #display
 
 	local normal, error = th.status.progress_normal, th.status.progress_error
-	local filled_bg, text_fg
+	local filled_bg, filled_fg, unfilled_fg
 	if failed == 0 then
-		filled_bg, text_fg = normal:bg() or "#227d02", normal:fg() or "#FFFFFF"
+		filled_bg = normal:bg() or "#1e1e2e"
+		filled_fg = th.status.progress_label:fg() or "#000000"
+		unfilled_fg = th.status.progress_label:fg() or "#000000"
 	else
-		filled_bg, text_fg = error:bg() or "#f38ba8", error:fg() or "#1e1e2e"
+		filled_bg = error:bg() or "#f38ba8"
+		filled_fg = error:fg() or "#1e1e2e"
+		unfilled_fg = th.status.progress_label:fg() or "#000000"
 	end
 	local unfilled_bg = progress_style.unfilled_bg
 
 	local split = math.floor((percent / 100) * len)
 
-	local line = ui.Line {
+	local line = ui.Line({
 		ui.Span(progress_style.border_open):fg((split > 0) and filled_bg or unfilled_bg),
-		ui.Span(display:sub(1, split)):bg(filled_bg):fg(text_fg),
-		ui.Span(display:sub(split + 1)):bg(unfilled_bg):fg(text_fg),
+		ui.Span(display:sub(1, split)):bg(filled_bg):fg(filled_fg):bold(),
+		ui.Span(display:sub(split + 1)):bg(unfilled_bg):fg(unfilled_fg):bold(),
 		ui.Span(progress_style.border_close):fg((split < len) and unfilled_bg or filled_bg),
-	}
+	})
 
 	return {
 		ui.Clear(slot),
-		line:area(ui.Rect {
+		line:area(ui.Rect({
 			x = slot.x + slot.w - (len + 2),
 			y = slot.y,
 			w = len + 2,
 			h = slot.h,
-		}),
+		})),
 	}
 end
 
@@ -119,19 +131,19 @@ function Tasks:progress_redraw(snap, y)
 	local label, count, failed = self:progress(snap)
 	if not label then
 		return {
-			ui.Line(self:status(snap)):fg("gray"):area(self._chunks[1] { y = y, h = 1 }),
+			ui.Line(self:status(snap)):fg("gray"):area(self._chunks[1]({ y = y, h = 1 })),
 		}
 	end
 
 	local src = failed and th.status.progress_error or th.status.progress_normal
-	local fill = src:bg() or "#227d02"
+	local fill = src:bg() or "#1e1e2e"
 
 	return {
 		ui.Gauge()
-			:area(self._chunks[1] { y = y, h = 1 })
+			:area(self._chunks[1]({ y = y, h = 1 }))
 			:percent(snap.percent)
 			:label(ui.Span(label):style(th.status.progress_label))
 			:gauge_style(ui.Style():fg(fill):bg(progress_style.unfilled_bg)),
-		ui.Line(count):fg("gray"):area(self._chunks[2] { y = y, h = 1 }):align(ui.Align.RIGHT),
+		ui.Line(count):fg("gray"):area(self._chunks[2]({ y = y, h = 1 })):align(ui.Align.RIGHT),
 	}
 end

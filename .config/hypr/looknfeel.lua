@@ -39,7 +39,7 @@ o.window("com\\.mitchellh\\.ghostty", { opacity = "1.0 override 1.0 override" })
 hl.layer_rule({ match = { namespace = "shafayet-finder" }, no_anim = true, animation = "none" })
 
 -- Float and size rules
-o.window("org.gnome.gThumb", { float = true, size = { 900, 600 } })
+o.window("org.gnome.gthumb", { float = true, size = { 900, 600 } })
 o.window("org.kde.haruna", { float = true, size = { 900, 600 } })
 o.window("mpv", { float = true, size = { 900, 600 } })
 o.window("org.gnome.Papers", { float = true, size = { 900, 700 } })

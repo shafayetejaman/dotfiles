@@ -35,4 +35,7 @@ hl.config({
 	},
 })
 
-
+-- TODO: remvoe when there is offical option
+if hl.plugin and hl.plugin.hyprbars then
+	hl.config({ plugin = { hyprbars = { enabled = false } } })
+end

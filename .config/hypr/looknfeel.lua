@@ -55,13 +55,3 @@ hl.config({
 		layout = "scrolling",
 	},
 })
-
-hl.window_rule({
-	name = "fileu-special-workspace",
-	match = {
-		class = "^(fileu)$",
-		title = "^(fileu)$",
-		float = true,
-	},
-	workspace = "special:hidden silent",
-})

@@ -359,10 +359,11 @@ bind_custom_key() {
   # Open opencode mini with Shift+/ in Vim command mode
   run_opencode_mini() {
     zle push-line
-    BUFFER="opencode mini --session mini"
+    BUFFER="opencode mini --agent build --model opencode/muse-ember-1.1-free --replay-limit 1 --prompt 'load skill @shell-cmd'"
     zle accept-line
   }
   zle -N run_opencode_mini
+  bindkey -M viins '^_' run_opencode_mini
   bindkey -M vicmd '?' run_opencode_mini
 }
 

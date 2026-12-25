@@ -4,6 +4,7 @@ minimum_release_age = "7d"
 [settings.upgrade]
 
 [tools]
+node = "26.9.0"
 pnpm = "latest"
 python = "latest"
 

@@ -32,7 +32,7 @@
   email = shafaitzaman@gmail.com
 [credential "https://gist.github.com"]
 	helper = 
-	helper = !/home/shafayet/.local/share/mise/installs/gh/2.101.0/gh_2.101.0_linux_amd64/bin/gh auth git-credential
+	helper = !/usr/bin/gh auth git-credential
 [merge]
 	tool = vscode
 [mergetool "vscode"]
@@ -44,4 +44,4 @@
 	postBuffer = 1048576000
 [credential "https://github.com"]
 	helper = 
-	helper = !/home/shafayet/.local/share/mise/installs/gh/2.101.0/gh_2.101.0_linux_amd64/bin/gh auth git-credential
+	helper = !/usr/bin/gh auth git-credential

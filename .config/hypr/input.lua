@@ -20,12 +20,18 @@ o.window("(Alacritty|kitty|foot)", { scroll_touchpad = 1.5 })
 o.window("com.mitchellh.ghostty", { scroll_touchpad = 0.2 })
 o.window("(microsoft-edge|chromium)", { scroll_touchpad = 0.2 })
 
--- Touchpad gestures for changing workspaces
-hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
+-- Touchpad gestures for changing workspaces (reversed)
+hl.gesture({ fingers = 3, direction = "left", action = "unset" })
+hl.gesture({ fingers = 3, direction = "right", action = "unset" })
+hl.gesture({ fingers = 3, direction = "left", action = function() hl.dispatch(hl.dsp.focus({ workspace = "r+1" })) end })
+hl.gesture({ fingers = 3, direction = "right", action = function() hl.dispatch(hl.dsp.focus({ workspace = "r-1" })) end })
 
 -- Touchpad gestures for moving focus (helpful on scrolling layout)
-hl.gesture({ fingers = 3, direction = "top", action = function() hl.dispatch(hl.dsp.focus({ direction = "left" })) end })
-hl.gesture({ fingers = 3, direction = "bottom", action = function() hl.dispatch(hl.dsp.focus({ direction = "right" })) end })
+-- Override Omarchy defaults (up=qconsole, down=menu) for these directions.
+hl.gesture({ fingers = 3, direction = "up", action = "unset" })
+hl.gesture({ fingers = 3, direction = "down", action = "unset" })
+hl.gesture({ fingers = 3, direction = "up", action = function() hl.dispatch(hl.dsp.focus({ direction = "left" })) end })
+hl.gesture({ fingers = 3, direction = "down", action = function() hl.dispatch(hl.dsp.focus({ direction = "right" })) end })
 
 -- Misc settings
 hl.config({

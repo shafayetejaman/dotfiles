@@ -1,37 +1,30 @@
 -- User binding overrides (replaces ~/.config/hypr/bindings.conf)
--- Unbind defaults before replacing them
+-- Use o.rebind to replace defaults; hl.unbind only for removals
 
 ----------------------------------------------------------------------
 -- Application bindings
 ----------------------------------------------------------------------
 
 -- Terminal
-hl.unbind("SUPER + RETURN")
-o.bind("SUPER + RETURN", "Terminal", 'uwsm-app -- xdg-terminal-exec --dir="$(omarchy-cmd-terminal-cwd)"')
+o.rebind("SUPER + RETURN", "Terminal", 'uwsm-app -- xdg-terminal-exec --dir="$(omarchy-cmd-terminal-cwd)"')
 
 -- File manager
-hl.unbind("SUPER + SHIFT + F")
-o.bind("SUPER + SHIFT + F", "File manager", "uwsm-app -- nautilus --new-window ~/Downloads")
-hl.unbind("SUPER + ALT + SHIFT + F")
-o.bind(
+o.rebind("SUPER + SHIFT + F", "File manager", "uwsm-app -- nautilus --new-window ~/Downloads")
+o.rebind(
 	"SUPER + ALT + SHIFT + F",
 	"File manager (cwd)",
 	'uwsm-app -- nautilus --new-window "$(omarchy-cmd-terminal-cwd)"'
 )
 
 -- Browser
-hl.unbind("SUPER + SHIFT + B")
-o.bind("SUPER + SHIFT + B", "Browser", "omarchy-launch-browser")
-hl.unbind("SUPER + SHIFT + ALT + B")
-o.bind("SUPER + SHIFT + ALT + B", "Browser (private)", "omarchy-launch-browser --private")
+o.rebind("SUPER + SHIFT + B", "Browser", "omarchy-launch-browser")
+o.rebind("SUPER + SHIFT + ALT + B", "Browser (private)", "omarchy-launch-browser --private")
 
 -- Editor
-hl.unbind("SUPER + SHIFT + N")
-o.bind("SUPER + SHIFT + N", "Editor", "omarchy-launch-tui ~/dotfiles/.local/bin/launch-nvim-tmux")
+o.rebind("SUPER + SHIFT + N", "Editor", "omarchy-launch-tui ~/dotfiles/.local/bin/launch-nvim-tmux")
 
 -- Docker
-hl.unbind("SUPER + SHIFT + ALT + D")
-o.bind("SUPER + SHIFT + ALT + D", "Docker", "omarchy-launch-tui lazydocker")
+o.rebind("SUPER + SHIFT + ALT + D", "Docker", "omarchy-launch-tui lazydocker")
 
 -- Obsidian
 o.bind(
@@ -44,39 +37,32 @@ o.bind(
 -- Web apps
 ----------------------------------------------------------------------
 
-hl.unbind("SUPER + SHIFT + A")
-o.bind("SUPER + SHIFT + A", "Chatbot Select", "omarchy-launch-tui --app-id=TUI.float omarchy-chatbot-select")
-hl.unbind("SUPER + SHIFT + ALT + A")
-o.bind("SUPER + SHIFT + ALT + A", "Grok", "omarchy-launch-webapp 'https://grok.com'")
-hl.unbind("SUPER + SHIFT + C")
-o.bind(
+o.rebind("SUPER + SHIFT + A", "Chatbot Select", "omarchy-launch-tui --app-id=TUI.float omarchy-chatbot-select")
+o.rebind("SUPER + SHIFT + ALT + A", "Grok", "omarchy-launch-webapp 'https://grok.com'")
+o.rebind(
 	"SUPER + SHIFT + C",
 	"Calendar",
 	"omarchy-launch-webapp 'https://calendar.google.com/calendar/u/0/r/month?trp=false'"
 )
 o.bind("SUPER + SHIFT + M", "Manual", "omarchy-launch-webapp 'https://quickref.me'")
-hl.unbind("SUPER + SHIFT + W")
-o.bind("SUPER + SHIFT + W", "Draw", "omarchy-launch-webapp 'https://excalidraw.com'")
+o.rebind("SUPER + SHIFT + W", "Draw", "omarchy-launch-webapp 'https://excalidraw.com'")
 o.bind("SUPER + SHIFT + H", "Healp", "omarchy-launch-webapp 'https://quickref.me'")
-hl.unbind("SUPER + SHIFT + E")
-o.bind("SUPER + SHIFT + E", "Email", "omarchy-launch-webapp 'https://mail.google.com/mail/u/0/##inbox'")
-hl.unbind("SUPER + SHIFT + ALT + E")
-o.bind(
+o.rebind("SUPER + SHIFT + E", "Email", "omarchy-launch-webapp 'https://mail.google.com/mail/u/0/##inbox'")
+o.rebind(
 	"SUPER + SHIFT + ALT + E",
 	"Email Compose",
 	"omarchy-launch-webapp 'https://mail.google.com/mail/u/0/?view=cm&fs=1&to=recipient@gmail.com'"
 )
-hl.unbind("SUPER + SHIFT + Y")
-o.bind("SUPER + SHIFT + Y", "YouTube", "omarchy-launch-webapp 'https://youtube.com/'")
+
+o.bind("SUPER + SHIFT + PERIOD", "Gmailer", "omarchy-shell shell toggle shafayet.gmailer '{}'")
+o.rebind("SUPER + SHIFT + Y", "YouTube", "omarchy-launch-webapp 'https://youtube.com/'")
 o.bind(
 	"SUPER + SHIFT + L",
 	"Translate",
 	"omarchy-launch-webapp 'https://translate.google.com/?sl=en&tl=bn&op=translate'"
 )
-hl.unbind("SUPER + SHIFT + G")
-o.bind("SUPER + SHIFT + G", "Messenger", "omarchy-launch-or-focus-webapp Messenger 'https://www.messenger.com'")
-hl.unbind("SUPER + SHIFT + D")
-o.bind(
+o.rebind("SUPER + SHIFT + G", "Messenger", "omarchy-launch-or-focus-webapp Messenger 'https://www.messenger.com'")
+o.rebind(
 	"SUPER + SHIFT + D",
 	"Drive",
 	"omarchy-launch-or-focus-webapp Drive 'https://drive.google.com/drive/u/0/folders/1nn_k1ZBLLXDLhmLtej2msOI1tjPMGnIO'"
@@ -91,14 +77,13 @@ o.bind("SUPER + Y", "Yazi File Manager", "omarchy-launch-tui yazi ~/Downloads")
 -- Apps list (replaces the stock dock app grid on SUPER+ALT+SPACE)
 o.rebind("SUPER + ALT + SPACE", "Apps", { menu = "apps" })
 
--- Clipboard (override default SUPER+CTRL+V)
+-- Clipboard: remove default SUPER+CTRL+V, bind to SUPER+E
 hl.unbind("SUPER + CTRL + V")
 o.bind("SUPER + E", "Clipboard", "omarchy-shell shell toggle omarchy.clipboard")
 
 -- Move window to scratchpad (override default)
 hl.unbind("SUPER + ALT + S")
-hl.unbind("SUPER + SHIFT + S")
-o.bind("SUPER + SHIFT + S", "Move window to scratchpad", function()
+o.rebind("SUPER + SHIFT + S", "Move window to scratchpad", function()
 	hl.dispatch(hl.dsp.window.move({ workspace = "special:scratchpad", follow = false }))
 end)
 
@@ -106,8 +91,7 @@ end)
 -- Toggles
 ----------------------------------------------------------------------
 
-hl.unbind("SUPER + CTRL + N")
-o.bind("SUPER + CTRL + N", "Night light toggle", function()
+o.rebind("SUPER + CTRL + N", "Night light toggle", function()
 	local handle = io.popen("pgrep hyprsunset")
 	local result = handle:read("*a")
 	handle:close()
@@ -121,14 +105,12 @@ o.bind("SUPER + CTRL + N", "Night light toggle", function()
 	end
 end)
 
-hl.unbind("SUPER + CTRL + I")
-o.bind("SUPER + CTRL + I", "Lock screen on idle toggle", function()
+o.rebind("SUPER + CTRL + I", "Lock screen on idle toggle", function()
 	hl.exec_cmd("omarchy-toggle-idle")
 	hl.exec_cmd("omarchy osd -i '' -m 'Toggle Idle Lock'")
 end)
 
-hl.unbind("SUPER + L")
-o.bind("SUPER + L", "Toggle workspace layout", function()
+o.rebind("SUPER + L", "Toggle workspace layout", function()
 	hl.exec_cmd("$HOME/.local/bin/hyprland-workspace-layout-toggle")
 end)
 
@@ -137,8 +119,7 @@ end)
 ----------------------------------------------------------------------
 
 -- Override default SUPER+TAB (was: next workspace, now: previous)
-hl.unbind("SUPER + TAB")
-o.bind("SUPER + TAB", "Switch to previous workspace", function()
+o.rebind("SUPER + TAB", "Switch to previous workspace", function()
 	hl.dispatch(hl.dsp.focus({ workspace = "previous" }))
 end)
 
@@ -151,8 +132,7 @@ hl.unbind("SUPER + mouse_down")
 ----------------------------------------------------------------------
 
 -- Select all: Ghostty uses ALT+A, others CTRL+A
-hl.unbind("SUPER + A")
-o.bind("SUPER + A", "Universal select all", function()
+o.rebind("SUPER + A", "Universal select all", function()
 	local w = hl.get_active_window()
 	local cls = w and w.class or ""
 	if cls:find("ghostty") then
@@ -163,8 +143,7 @@ o.bind("SUPER + A", "Universal select all", function()
 end)
 
 -- Delete last word: Ghostty uses CTRL+DELETE, others CTRL+BACKSPACE
-hl.unbind("CTRL + BACKSPACE")
-o.bind("CTRL + BACKSPACE", "Universal delete last word", function()
+o.rebind("CTRL + BACKSPACE", "Universal delete last word", function()
 	local w = hl.get_active_window()
 	local cls = w and w.class or ""
 	if cls:find("ghostty") then
@@ -199,7 +178,9 @@ o.bind("CTRL + mouse:273", "Send Delete", function()
 end)
 
 -- Fuzzy file finder with preview
-hl.unbind("SUPER + PERIOD")
-o.bind("SUPER + PERIOD", "File Finder", "omarchy-shell shell toggle shafayet.finder")
+o.rebind("SUPER + PERIOD", "File Finder", "omarchy-shell shell toggle shafayet.finder")
 
 o.bind("SUPER + SHIFT + COMMA", "", "omarchy-shell shavanced.notification-center markRead")
+
+-- Replace SUPER+ALT+, (was: dismiss last notification) with notification center
+o.rebind("SUPER + ALT + comma", "Notification Center", { panel = "shafayet.notifications" })

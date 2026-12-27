@@ -142,6 +142,9 @@
     },
     {
       "id": "shafayet.notifications"
+    },
+    {
+      "id": "shafayet.gmailer"
     }
   ],
   "version": 1

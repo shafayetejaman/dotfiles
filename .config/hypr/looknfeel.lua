@@ -35,8 +35,8 @@ hl.window_rule({
 o.window("zen", { opacity = "1.0 override 1.0 override" })
 o.window("com\\.mitchellh\\.ghostty", { opacity = "1.0 override 1.0 override" })
 
--- File finder overlay pops instantly: no compositor layer fade/slide.
-hl.layer_rule({ match = { namespace = "shafayet-finder" }, no_anim = true, animation = "none" })
+-- Re-enable compositor fade for Omarchy's menu and clipboard layers.
+hl.layer_rule({ match = { namespace = "^(omarchy-menu|omarchy-clipboard)$" }, no_anim = false, animation = "fade" })
 
 -- Float and size rules
 o.window("org.gnome.gthumb", { float = true, size = { 900, 600 } })

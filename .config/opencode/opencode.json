@@ -17,6 +17,14 @@
       "sed -i": "ask",
       "gh auth token": "deny"
     },
+    "zsh": {
+      "*": "allow",
+      "mv *": "ask",
+      "tr *": "ask",
+      "rm *": "ask",
+      "sed -i": "ask",
+      "gh auth token": "deny"
+    },
     "read": {
       "~/.ssh/**": "deny",
       ".ssh/**": "deny"

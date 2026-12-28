@@ -81,6 +81,10 @@ o.rebind("SUPER + ALT + SPACE", "Apps", { menu = "apps" })
 hl.unbind("SUPER + CTRL + V")
 o.bind("SUPER + E", "Clipboard", "omarchy-shell shell toggle omarchy.clipboard")
 
+-- Proton VPN
+o.bind("SUPER + CTRL + V", "Proton VPN panel", "omarchy-shell shell toggle io.github.bramvera.proton-vpn")
+o.bind("SUPER + CTRL + ALT + V", "Proton VPN toggle connect", [[bash -c 's=$(omarchy-shell io.github.bramvera.proton-vpn status); if [ "$s" = "Connected" ]; then omarchy-shell io.github.bramvera.proton-vpn disconnect; else omarchy-shell io.github.bramvera.proton-vpn up; fi']])
+
 -- Move window to scratchpad (override default)
 hl.unbind("SUPER + ALT + S")
 o.rebind("SUPER + SHIFT + S", "Move window to scratchpad", function()
@@ -181,6 +185,5 @@ end)
 o.rebind("SUPER + PERIOD", "File Finder", "omarchy-shell shell toggle shafayet.finder")
 
 o.bind("SUPER + SHIFT + COMMA", "", "omarchy-shell shavanced.notification-center markRead")
-
--- Replace SUPER+ALT+, (was: dismiss last notification) with notification center
-o.rebind("SUPER + ALT + comma", "Notification Center", { panel = "shafayet.notifications" })
+o.rebind("SUPER + CTRL + COMMA", "Notification Center", { panel = "shafayet.notifications" })
+hl.unbind("SUPER + SHIFT + ALT + COMMA")

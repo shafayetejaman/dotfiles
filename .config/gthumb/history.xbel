@@ -3,11 +3,11 @@
       xmlns:bookmark="http://www.freedesktop.org/standards/desktop-bookmarks"
       xmlns:mime="http://www.freedesktop.org/standards/shared-mime-info"
 >
-  <bookmark href="file:///home/shafayet/Pictures/Screenshots" added="2026-12-29T05:36:25.214110Z" modified="2026-12-29T05:36:25.214113Z" visited="2026-12-29T05:36:25.214110Z">
+  <bookmark href="file:///home/shafayet/Pictures/wallpaper" added="2026-12-29T17:49:31.282126Z" modified="2026-12-29T17:49:31.282129Z" visited="2026-12-29T17:49:31.282126Z">
     <info>
       <metadata owner="http://freedesktop.org">
         <bookmark:applications>
-          <bookmark:application name="gthumb" exec="&apos;gthumb %u&apos;" modified="2026-12-29T05:36:25.214112Z" count="1"/>
+          <bookmark:application name="gthumb" exec="&apos;gthumb %u&apos;" modified="2026-12-29T17:49:31.282128Z" count="1"/>
         </bookmark:applications>
         <bookmark:private/>
       </metadata>

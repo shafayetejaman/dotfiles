@@ -1,0 +1,72 @@
+/* Ame Quattro palette for GTK3 apps like GNOME Disks (static, current theme) */
+@define-color theme_bg_color #1e1e2e;
+@define-color theme_fg_color #cdd6f4;
+@define-color theme_base_color #171723;
+@define-color theme_text_color #cdd6f4;
+@define-color theme_selected_bg_color #89b4fa;
+@define-color theme_selected_fg_color #1e1e2e;
+@define-color insensitive_bg_color #1e1e2e;
+@define-color insensitive_fg_color #7f849c;
+@define-color borders #333446;
+@define-color unfocused_borders #333446;
+
+window.background, .background {
+  background-color: #1e1e2e;
+  color: #cdd6f4;
+}
+.view, list, treeview.view, iconview.view, textview, textview text {
+  background-color: #171723;
+  color: #cdd6f4;
+}
+list row, treeview.view {
+  color: #cdd6f4;
+}
+headerbar, headerbar.titlebar {
+  background-color: #272738;
+  background-image: none;
+  color: #cdd6f4;
+  border-color: #333446;
+}
+sidebar, placessidebar, stacksidebar, .sidebar {
+  background-color: #272738;
+  color: #cdd6f4;
+}
+sidebar row:selected, placessidebar row:selected, .sidebar row:selected,
+list row:selected, treeview.view:selected, iconview.view:selected,
+selection:focus-within, selection {
+  background-color: #89b4fa;
+  color: #1e1e2e;
+}
+entry, spinbutton, combobox entry {
+  background-color: #171723;
+  background-image: none;
+  color: #cdd6f4;
+  border-color: #333446;
+}
+entry:focus, spinbutton:focus {
+  border-color: #89b4fa;
+}
+button {
+  background-color: #2d3045;
+  background-image: none;
+  color: #cdd6f4;
+  border-color: #333446;
+}
+button:hover {
+  background-color: #363a52;
+  color: #cdd6f4;
+}
+button.suggested-action {
+  background-color: #89b4fa;
+  background-image: none;
+  color: #1e1e2e;
+  border-color: #89b4fa;
+}
+popover, menu, menuitem {
+  background-color: #282a3b;
+  color: #cdd6f4;
+}
+menuitem:hover, menuitem:active {
+  background-color: #89b4fa;
+  color: #1e1e2e;
+}

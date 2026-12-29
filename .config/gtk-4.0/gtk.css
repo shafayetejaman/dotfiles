@@ -1,0 +1,54 @@
+/* Ame Quattro palette for Libadwaita / GTK4 apps (static, current theme) */
+@define-color window_bg_color #1e1e2e;
+@define-color window_fg_color #cdd6f4;
+@define-color view_bg_color #171723;
+@define-color view_fg_color #cdd6f4;
+
+@define-color headerbar_bg_color #272738;
+@define-color headerbar_fg_color #cdd6f4;
+@define-color headerbar_backdrop_color #232435;
+@define-color headerbar_border_color #cdd6f4;
+
+@define-color sidebar_bg_color #272738;
+@define-color sidebar_fg_color #cdd6f4;
+@define-color sidebar_backdrop_color #232435;
+@define-color sidebar_border_color RGB(0 0 6 / 36%);
+
+@define-color secondary_sidebar_bg_color #232435;
+@define-color secondary_sidebar_fg_color #cdd6f4;
+@define-color secondary_sidebar_backdrop_color #1e1e2e;
+@define-color secondary_sidebar_border_color RGB(0 0 6 / 36%);
+
+@define-color card_bg_color #252636;
+@define-color card_fg_color #cdd6f4;
+@define-color popover_bg_color #282a3b;
+@define-color popover_fg_color #cdd6f4;
+@define-color dialog_bg_color #282a3b;
+@define-color dialog_fg_color #cdd6f4;
+@define-color thumbnail_bg_color #272738;
+@define-color thumbnail_fg_color #cdd6f4;
+
+@define-color accent_bg_color #89b4fa;
+@define-color accent_fg_color #1e1e2e;
+@define-color theme_selected_bg_color #89b4fa;
+@define-color theme_selected_fg_color #1e1e2e;
+
+@define-color theme_bg_color #1e1e2e;
+@define-color theme_fg_color #cdd6f4;
+@define-color theme_base_color #171723;
+@define-color theme_text_color #cdd6f4;
+@define-color theme_unfocused_bg_color #1e1e2e;
+@define-color theme_unfocused_fg_color #cdd6f4;
+@define-color text_view_bg #171723;
+@define-color content_view_bg #171723;
+
+@define-color borders #333446;
+@define-color unfocused_borders #333446;
+@define-color insensitive_bg_color #1e1e2e;
+@define-color insensitive_fg_color #7f849c;
+@define-color insensitive_base_color #171723;
+
+:root {
+  --overview-bg-color: #252636;
+  --overview-fg-color: #cdd6f4;
+}

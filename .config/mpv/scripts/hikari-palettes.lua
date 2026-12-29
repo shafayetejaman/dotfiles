@@ -394,10 +394,12 @@ local function osd_settings(palette)
 	local shadow = palette.background
 	if not (is_valid_color(fg) and is_valid_color(border) and is_valid_color(shadow)) then return nil end
 	return {
-		['osd-back-color'] = '#00000000',
 		['osd-color'] = osd_color(fg, 'FF'),
 		['osd-border-color'] = osd_color(border, 'FF'),
-		['osd-shadow-color'] = osd_color(shadow, 'B3'),
+		-- In mpv 'osd-shadow-color' is an alias for 'osd-back-color', which is
+		-- the shadow colour in outline-and-shadow style. Setting both makes
+		-- them overwrite each other, so only set osd-back-color here.
+		['osd-back-color'] = osd_color(shadow, 'B3'),
 		['osd-shadow-offset'] = 1,
 		['osd-border-size'] = 2,
 		['osd-border-style'] = 'outline-and-shadow',
@@ -407,10 +409,15 @@ end
 local function osd_lines(palette)
 	local settings = osd_settings(palette)
 	if not settings then return nil end
-	local order = {'osd-back-color', 'osd-color', 'osd-border-color', 'osd-shadow-color', 'osd-shadow-offset', 'osd-border-size', 'osd-border-style'}
+	local order = {'osd-color', 'osd-border-color', 'osd-back-color', 'osd-shadow-offset', 'osd-border-size', 'osd-border-style'}
 	local lines = {}
 	for _, key in ipairs(order) do
-		lines[#lines + 1] = key .. '=' .. tostring(settings[key])
+		local value = tostring(settings[key])
+		-- Quote strings so a leading '#' in colours isn't parsed as a comment.
+		if type(settings[key]) == 'string' then
+			value = '"' .. value:gsub('\\', '\\\\'):gsub('"', '\\"') .. '"'
+		end
+		lines[#lines + 1] = key .. '=' .. value
 	end
 	return table.concat(lines, '\n') .. '\n'
 end

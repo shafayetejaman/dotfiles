@@ -1,2 +1,5 @@
 notARepository: skip
 disableStartupPopups: true
+update:
+  method: never
+  days: 0

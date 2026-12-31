@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Trash the file Haruna/mpv is currently playing, then advance to the next playlist item.
+# Invoked via Haruna Custom Command:
+#   expand-properties run ~/.local/bin/haruna-trash-current ${path}
+set -euo pipefail
+
+# Ignore key-repeat / rapid re-triggers of the Del shortcut.
+exec 9>"${XDG_RUNTIME_DIR:-/tmp}/haruna-trash-current.lock"
+flock -n 9 || exit 0
+trap 'sleep 0.4' EXIT
+
+target="${1:-}"
+[[ -n "$target" ]] || exit 0
+
+# Haruna hands mpv a file:// URL (percent-encoded); ignore streams/URLs.
+case "$target" in
+    /*) ;;
+    file://*)
+        enc="${target#file://}"
+        printf -v target '%b' "${enc//%/\\x}"
+        ;;
+    *) exit 0 ;;
+esac
+
+[[ -f "$target" ]] || exit 0
+
+gio trash -- "$target" || exit 1
+
+dbus-send --session --dest=org.mpris.MediaPlayer2.haruna \
+    --type=method_call /org/mpris/MediaPlayer2 \
+    org.mpris.MediaPlayer2.Player.Next

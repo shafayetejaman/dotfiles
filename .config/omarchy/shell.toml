@@ -5,6 +5,7 @@ base-size = 14
 # which let the wallpaper show through.
 [bar]
 background-alpha = 1.0
+size-horizontal  = 24
 
 [menu]
 background-alpha = 1.0

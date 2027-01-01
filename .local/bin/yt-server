@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+dir="$(dirname "$(readlink -f "$0")")"
+
+for cmd in python3 yt-dlp ffmpeg; do
+	command -v "$cmd" >/dev/null || { echo "Missing: $cmd" >&2; exit 1; }
+done
+
+exec python3 "$dir/ytdlp_server.py" "$@"

@@ -44,6 +44,7 @@ eval "$(starship init zsh)"
 eval "$(atuin init zsh)"
 eval "$(zoxide init zsh)"
 export PATH="$HOME/.config/composer/vendor/bin:$PATH"
+export OPENTUI_NOTIFICATION_PROTOCOL=osc777
 
 # ------------------------------------------
 # Aliases

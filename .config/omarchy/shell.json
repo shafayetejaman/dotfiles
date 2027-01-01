@@ -1,5 +1,6 @@
 {
   "bar": {
+    "background": "glassy",
     "layout": {
       "center": [
         {
@@ -7,53 +8,6 @@
           "formatAlt": "d MMMM 'W'ww yyyy",
           "id": "omarchy.clock",
           "verticalFormat": "HH\n—\nmm"
-        }
-      ],
-      "left": [
-        {
-          "id": "omarchy.monitor"
-        },
-        {
-          "id": "omarchy.network"
-        },
-        {
-          "id": "io.github.bramvera.proton-vpn"
-        },
-        {
-          "id": "omarchy.workspaces"
-        }
-      ],
-      "right": [
-        {
-          "id": "omarchy.tray"
-        },
-        {
-          "id": "mt-shihab26.omaspeedmeter",
-          "order": "net,cpu,mem,temp,swap,gpu,procs",
-          "labels": false,
-          "interval": 10,
-          "gap": 16,
-          "gpuVendor": "none",
-          "tempZone": "/sys/class/thermal/thermal_zone8/temp",
-          "net": false,
-          "gpu": false,
-          "temp": true,
-          "netIface": "wlp1s0",
-          "netSplit": false,
-          "systemMonitor": "btop",
-          "cpu": true,
-          "mem": true,
-          "swap": false,
-          "procs": false
-        },
-        {
-          "id": "wian47.removable-drives"
-        },
-        {
-          "id": "omarchy.audio"
-        },
-        {
-          "id": "omarchy.power"
         }
       ],
       "centerBegin": [
@@ -80,10 +34,59 @@
           "id": "omarchy.bluetooth"
         }
       ],
+      "left": [
+        {
+          "id": "omarchy.monitor"
+        },
+        {
+          "id": "omarchy.network"
+        },
+        {
+          "id": "io.github.bramvera.proton-vpn"
+        },
+        {
+          "id": "omarchy.workspaces"
+        }
+      ],
+      "right": [
+        {
+          "id": "omarchy.tray"
+        },
+        {
+          "cpu": true,
+          "gap": 16,
+          "gpu": false,
+          "gpuVendor": "none",
+          "id": "mt-shihab26.omaspeedmeter",
+          "interval": 10,
+          "labels": false,
+          "mem": true,
+          "net": false,
+          "netIface": "wlp1s0",
+          "netSplit": false,
+          "order": "net,cpu,mem,temp,swap,gpu,procs",
+          "procs": false,
+          "swap": false,
+          "systemMonitor": "btop",
+          "temp": true,
+          "tempZone": "/sys/class/thermal/thermal_zone8/temp"
+        },
+        {
+          "id": "wian47.removable-drives"
+        },
+        {
+          "id": "omarchy.mv7plus"
+        },
+        {
+          "id": "omarchy.audio"
+        },
+        {
+          "id": "omarchy.power"
+        }
+      ],
       "tray": []
     },
-    "position": "top",
-    "transparent": false
+    "position": "top"
   },
   "cloneSourceRestores": [
     "shafayet.clipboard",
@@ -102,6 +105,9 @@
     "omarchy.menu",
     "omarchy.dock"
   ],
+  "dock": {
+    "visibility": "hidden"
+  },
   "idle": {
     "lock": 300,
     "screensaver": 150
@@ -119,6 +125,9 @@
       "id": "shafayet.clipboard"
     },
     {
+      "content_caption": 16,
+      "content_font_size": 16,
+      "content_heading": 18,
       "id": "shafayet.finder",
       "ignored_dirs": [
         "$HOME/.cache",
@@ -132,10 +141,7 @@
         "$HOME",
         "/mnt/storage/Downloads",
         "/mnt/storage/Software/Customization"
-      ],
-      "content_font_size": 16,
-      "content_caption": 16,
-      "content_heading": 18
+      ]
     },
     {
       "id": "rockeyxx.lock-plus"

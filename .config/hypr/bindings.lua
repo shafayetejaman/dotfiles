@@ -5,9 +5,6 @@
 -- Application bindings
 ----------------------------------------------------------------------
 
--- Terminal
-o.rebind("SUPER + RETURN", "Terminal", 'uwsm-app -- xdg-terminal-exec --dir="$(omarchy-cmd-terminal-cwd)"')
-
 -- File manager
 o.rebind("SUPER + SHIFT + F", "File manager", "uwsm-app -- nautilus --new-window ~/Downloads")
 o.rebind(
@@ -33,6 +30,13 @@ o.bind(
 	'omarchy-launch-or-focus ^obsidian$ "uwsm-app -- obsidian -disable-gpu --enable-wayland-ime"'
 )
 
+-- YouTubeDownloader
+o.rebind("SUPER + SHIFT + Y", "YouTubeDownloader", "omarchy-launch-tui --app-id=TUI.float yt-server")
+o.rebind(
+	"SUPER + SHIFT + ALT + Y",
+	"YouTubeDownloader playlist",
+	"omarchy-launch-tui --app-id=TUI.float yt-server --playlist=true"
+)
 ----------------------------------------------------------------------
 -- Web apps
 ----------------------------------------------------------------------
@@ -55,7 +59,6 @@ o.rebind(
 )
 
 o.bind("SUPER + SHIFT + PERIOD", "Gmailer", "omarchy-shell shell toggle shafayet.gmailer '{}'")
-o.rebind("SUPER + SHIFT + Y", "YouTube", "omarchy-launch-webapp 'https://youtube.com/'")
 o.bind(
 	"SUPER + SHIFT + L",
 	"Translate",
@@ -72,7 +75,7 @@ o.rebind(
 -- Utilities
 ----------------------------------------------------------------------
 
-o.bind("SUPER + Y", "Yazi File Manager", "omarchy-launch-tui yazi ~/Downloads")
+o.rebind("SUPER + Y", "Yazi File Manager", "omarchy-launch-tui --app-id=TUI.float yazi ~/Downloads")
 
 -- Apps list (replaces the stock dock app grid on SUPER+ALT+SPACE)
 o.rebind("SUPER + ALT + SPACE", "Apps", { menu = "apps" })

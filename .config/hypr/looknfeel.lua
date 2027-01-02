@@ -47,6 +47,7 @@ o.window("org.kde.haruna", { float = true, size = { 900, 600 } })
 o.window("mpv", { float = true, size = { 900, 600 } })
 o.window("org.gnome.Papers", { float = true, size = { 900, 700 } })
 o.window("org.localsend.localsend_app", { float = true, size = { 900, 700 } })
+o.window("TUI.wideFloat", { float = true, center = true, size = { 1100, 700 } })
 
 -- Cursor theme
 hl.env("XCURSOR_THEME", "Bibata-Modern-Classic")

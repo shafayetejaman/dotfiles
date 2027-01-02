@@ -31,11 +31,11 @@ o.bind(
 )
 
 -- YouTubeDownloader
-o.rebind("SUPER + SHIFT + Y", "YouTubeDownloader", "omarchy-launch-tui --app-id=TUI.float yt-server")
+o.rebind("SUPER + SHIFT + Y", "YouTubeDownloader", "omarchy-launch-tui --app-id=TUI.wideFloat yt-server")
 o.rebind(
 	"SUPER + SHIFT + ALT + Y",
 	"YouTubeDownloader playlist",
-	"omarchy-launch-tui --app-id=TUI.float yt-server --playlist=true"
+	"omarchy-launch-tui --app-id=TUI.wideFloat yt-server --playlist=true"
 )
 ----------------------------------------------------------------------
 -- Web apps
@@ -75,7 +75,7 @@ o.rebind(
 -- Utilities
 ----------------------------------------------------------------------
 
-o.rebind("SUPER + Y", "Yazi File Manager", "omarchy-launch-tui --app-id=TUI.float yazi ~/Downloads")
+o.rebind("SUPER + Y", "Yazi File Manager", "omarchy-launch-tui --app-id=TUI.wideFloat yazi ~/Downloads")
 
 -- Apps list (replaces the stock dock app grid on SUPER+ALT+SPACE)
 o.rebind("SUPER + ALT + SPACE", "Apps", { menu = "apps" })
